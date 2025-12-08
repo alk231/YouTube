@@ -110,8 +110,8 @@ const loginUser = asyncHandler(async (req, res) => {
 
   const { email, username, password } = req.body;
   console.log("hi");
-  console.log(username);
-  console.log(email);
+  console.log("username:",username);
+  console.log("email:",email);
 
   if (!(username || email)) {
     //it will throw error if either username or email is not inputted.its on us whether we want to use one or both
@@ -277,8 +277,9 @@ const forgotPassword = asyncHandler(async (req, res) => {
     process.env.FORGOT_PASSWORD_SECRET,
     { expiresIn: "15m" }
   );
+  console.log(token)
 
-  const resetUrl = `https://youtube-1-awig.onrender.com/reset-password/${token}`;
+  const resetUrl = `http://localhost:5173/reset-password/${token}`;
   const html = `
     <p>Hello ${user.name},</p>
     <p>Click the link below to reset your password:</p>

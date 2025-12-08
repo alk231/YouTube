@@ -14,10 +14,12 @@ function SearchResults() {
 
   useEffect(() => {
     const fetchSearchResults = async () => {
+      console.log(import.meta.env.VITE_API_URL);
       try {
         const response = await axios.get(
           `${import.meta.env.VITE_API_URL}/video/search?q=${query}`
         );
+        console.log(response.data)
         // ✅ FIXED: Use response.data.data
         setResults(response.data.data || []);
         console.log(response.data.data);

@@ -29,6 +29,9 @@ function Login({ handleCancel }) {
   const handleLogin = async() => {
     setProgress(true);
     console.log("sending request");
+    console.log("API URL:", import.meta.env.VITE_API_URL);
+    console.log("Email:", loginField.email);
+    console.log("Password:", loginField.password);
     await axios
       .post(
         `${import.meta.env.VITE_API_URL}/users/login`,

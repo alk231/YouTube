@@ -21,6 +21,10 @@ import { upload } from "../middlewares/multer.middleware.js";
 
 const router = Router();
 
+router.get("/test", (req, res) => {
+  res.json({ message: "user router working" });
+});
+
 // ✅ Debug route (only use during development)
 router.post(
   "/debug-upload",

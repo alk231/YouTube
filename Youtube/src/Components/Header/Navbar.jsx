@@ -84,7 +84,7 @@ function Navbar({ setSideNavBarFunc, sideNavBar }) {
     if (!query.trim()) return;
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/v1/video/search?q=${encodeURIComponent(
+        `http://localhost:8000/api/v1/video/search?q=${encodeURIComponent(
           query
         )}`
       );

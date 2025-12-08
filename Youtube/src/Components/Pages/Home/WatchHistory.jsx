@@ -8,7 +8,7 @@ const WatchHistory = ({ sideNavBar }) => {
     const fetchWatchHistory = async () => {
       try {
         const token = localStorage.getItem("accesstoken")?.trim();
-
+        console.log(token);
         const res = await axios.get(
           `${import.meta.env.VITE_API_URL}/watch/history`,
           {
